@@ -9,11 +9,11 @@ Aplikacja wspiera pracę małej biblioteki. Bibliotekarz może prowadzić katalo
 
 Co przechowuje baza:
 
-- **kategorie** – działy biblioteki (np. fantastyka, kryminał),
-- **autorzy** – osoby, które napisały książki,
-- **książki** – tytuł, ISBN, rok wydania, kategoria i liczba egzemplarzy,
-- **czytelnicy** – osoby zapisane do biblioteki,
-- **wypożyczenia** – kto, którą książkę, kiedy wypożyczył, do kiedy ma oddać i kiedy oddał.
+- **kategorie** - działy biblioteki (np. fantastyka, kryminał),
+- **autorzy** - osoby, które napisały książki,
+- **książki** - tytuł, ISBN, rok wydania, kategoria i liczba egzemplarzy,
+- **czytelnicy** - osoby zapisane do biblioteki,
+- **wypożyczenia** - kto, którą książkę, kiedy wypożyczył, do kiedy ma oddać i kiedy oddał.
 
 Związki między tabelami:
 
@@ -35,54 +35,20 @@ Schemat jest w 3NF. Przykładowe ograniczenia: `UNIQUE` na ISBN, e-mailu czyteln
 
 ## Diagram ERD
 
-![Diagram ERD](docs/erd.png)
+![Diagram ERD](docs/erd.png) - tak ma być na razie
 
-Wersja online: *[link do dbdiagram.io]*
-
-## Uruchomienie od zera
-
-Wymagania: [Docker Desktop](https://www.docker.com/products/docker-desktop/) oraz [.NET SDK 10](https://dotnet.microsoft.com/download).
-
-1. Sklonuj repozytorium i przejdź do katalogu projektu:
-   ```bash
-   git clone <adres-repozytorium>
-   cd <repozytorium>/projekt
-   ```
-2. Utwórz plik z danymi połączenia na podstawie wzoru:
-   ```bash
-   copy .env.example .env        # Windows
-   cp .env.example .env          # Linux / macOS
-   ```
-3. Uruchom bazę danych. Przy pierwszym starcie Docker sam wykona `db/schema.sql` i `db/seed.sql`:
-   ```bash
-   docker compose up -d
-   ```
-4. Uruchom aplikację:
-   ```bash
-   cd app
-   dotnet run
-   ```
-
-Baza działa na porcie **5433** (żeby nie kolidować z bazą z laboratoriów na 5432).
-Podgląd w pgAdmin: *Host* `host.docker.internal`, *Port* `5433`, użytkownik i hasło `biblioteka`.
-
-Reset bazy do stanu początkowego (usuwa wszystkie dane i wczytuje skrypty od nowa):
-
-```bash
-docker compose down -v
-docker compose up -d
-```
+Wersja online: *[link do dbdiagram.io]* - gdy zrobię to będzie
 
 ## Funkcje aplikacji
 
-- [ ] CRUD książek (kategoria wybierana z listy)
-- [ ] CRUD czytelników
-- [ ] lista książek z kategorią i autorami (`JOIN`)
-- [ ] przypisywanie i usuwanie autorów książki (N:M)
-- [ ] wypożyczenie i zwrot książki
-- [ ] zestawienie: liczba wypożyczeń na książkę / kategorię (`GROUP BY`)
-- [ ] wyszukiwanie książek po tytule lub autorze
-- [ ] walidacja danych i czytelne komunikaty błędów
+-  CRUD książek (kategoria wybierana z listy)
+-  CRUD czytelników
+-  lista książek z kategorią i autorami (`JOIN`)
+-  przypisywanie i usuwanie autorów książki (N:M)
+-  wypożyczenie i zwrot książki
+-  zestawienie: liczba wypożyczeń na książkę / kategorię (`GROUP BY`)
+-  wyszukiwanie książek po tytule lub autorze
+-  walidacja danych i czytelne komunikaty błędów
 
 ## Struktura katalogów
 
