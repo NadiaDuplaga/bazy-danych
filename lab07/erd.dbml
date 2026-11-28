@@ -1,0 +1,43 @@
+// LAB07 - rozszerzenie bazy "sklep": LISTY ZYCZEN
+
+Table klienci {
+  id integer [primary key]
+  imie varchar [not null]
+  nazwisko varchar [not null]
+  email varchar [unique, not null]
+}
+
+Table produkty {
+  id integer [primary key]
+  nazwa varchar [not null]
+  cena decimal [not null]
+}
+
+Table listy_zyczen {
+  id integer [primary key]
+  klient_id integer [not null]
+  nazwa varchar [not null]
+  data_utworzenia date [not null]
+  publiczna boolean [not null]
+
+  indexes {
+    (klient_id, nazwa) [unique]
+  }
+}
+
+Table listy_zyczen_produkty {
+  lista_id integer [not null]
+  produkt_id integer [not null]
+  data_dodania date [not null]
+  priorytet integer [not null, note: '1-5']
+  ilosc integer [not null, note: '> 0']
+  uwagi varchar
+
+  indexes {
+    (lista_id, produkt_id) [pk]
+  }
+}
+
+Ref: listy_zyczen.klient_id > klienci.id
+Ref: listy_zyczen_produkty.lista_id > listy_zyczen.id
+Ref: listy_zyczen_produkty.produkt_id > produkty.id

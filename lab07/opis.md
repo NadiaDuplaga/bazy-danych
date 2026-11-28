@@ -1,0 +1,5 @@
+# Lab07 - rozszerzenie sklepu: listy życzeń
+
+Diagram ERD: 'erd.pn' (albo link: https://dbdiagram.io/d/sklep-listy-zyczen-6b0a1e084af980b2fbb00b9c)
+
+Rozszerzenie pozwala klientom sklepu tworzyć listy życzeń (np. „Urodziny”, „Święta”) i dodawać do nich produkty z priorytetem i liczbą sztuk. Klient może mieć wiele list, a lista należy do jednego klienta, więc związek klienci-listy_zyczen to 1:N (klucz obcy 'klient_id' w tabeli list); na jednej liście jest wiele produktów, a ten sam produkt może być na wielu listach, więc związek listy_zyczen-produkty to N:M, rozpisany na tabelę łączącą 'listy_zyczen_produkty' z kluczem złożonym (lista_id, produkt_id). Priorytet, ilość i data dodania opisują konkretny produkt na konkretnej liście, a nie sam produkt ani samą listę, dlatego są w tabeli łączącej, zgodnie z 3NF.
