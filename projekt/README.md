@@ -35,9 +35,8 @@ Schemat jest w 3NF. Przykładowe ograniczenia: `UNIQUE` na ISBN, e-mailu czyteln
 
 ## Diagram ERD
 
-![Diagram ERD](docs/erd.png) - tak ma być na razie
+![Diagram ERD](docs/erd.png)
 
-Wersja online: *[link do dbdiagram.io]* - gdy zrobię to będzie
 
 ## Funkcje aplikacji
 
