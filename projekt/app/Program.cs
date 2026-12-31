@@ -3,6 +3,27 @@ using Biblioteka;
 
 Console.OutputEncoding = Encoding.UTF8;
 
-Db.Polacz();
-var tytuly = Db.Pobierz("SELECT tytul FROM ksiazki ORDER BY tytul", w => w.GetString(0));
-Console.WriteLine($"Połączono z bazą. Liczba książek: {tytuly.Count}");
+try
+{
+    Db.Polacz();
+}
+catch (Exception blad) when (blad is InvalidOperationException or FormatException)
+{
+    Ui.Blad(blad.Message);
+    return;
+}
+
+while (true)
+{
+    var wybor = Ui.Menu("Biblioteka", "Czytelnicy", "Wyjście");
+    if (wybor == "Wyjście") break;
+
+    var udaloSie = Ui.Sprobuj(() =>
+    {
+        switch (wybor)
+        {
+            case "Czytelnicy": EkranCzytelnicy.Pokaz(); break;
+        }
+    });
+    if (!udaloSie) Ui.Pauza();
+}
