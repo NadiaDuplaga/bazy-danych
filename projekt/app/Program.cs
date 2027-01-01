@@ -15,13 +15,14 @@ catch (Exception blad) when (blad is InvalidOperationException or FormatExceptio
 
 while (true)
 {
-    var wybor = Ui.Menu("Biblioteka", "Czytelnicy", "Wyjście");
+    var wybor = Ui.Menu("Biblioteka", "Książki", "Czytelnicy", "Wyjście");
     if (wybor == "Wyjście") break;
 
     var udaloSie = Ui.Sprobuj(() =>
     {
         switch (wybor)
         {
+            case "Książki": EkranKsiazki.Pokaz(); break;
             case "Czytelnicy": EkranCzytelnicy.Pokaz(); break;
         }
     });
