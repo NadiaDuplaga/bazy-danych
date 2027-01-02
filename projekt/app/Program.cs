@@ -15,7 +15,7 @@ catch (Exception blad) when (blad is InvalidOperationException or FormatExceptio
 
 while (true)
 {
-    var wybor = Ui.Menu("Biblioteka", "Książki", "Czytelnicy", "Wyjście");
+    var wybor = Ui.Menu("Biblioteka", "Książki", "Czytelnicy", "Wypożyczenia", "Wyjście");
     if (wybor == "Wyjście") break;
 
     var udaloSie = Ui.Sprobuj(() =>
@@ -24,6 +24,7 @@ while (true)
         {
             case "Książki": EkranKsiazki.Pokaz(); break;
             case "Czytelnicy": EkranCzytelnicy.Pokaz(); break;
+            case "Wypożyczenia": EkranWypozyczenia.Pokaz(); break;
         }
     });
     if (!udaloSie) Ui.Pauza();
